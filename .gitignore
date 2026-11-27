@@ -1,0 +1,30 @@
+# gradle
+.gradle/
+build/
+out/
+
+# minecraft
+run/
+runs/
+logs/
+crash-reports/
+
+# ide
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.classpath
+.project
+.settings/
+bin/
+
+# os
+.DS_Store
+Thumbs.db
+
+# etc
+*.log
+*.tmp
+.kotlin/

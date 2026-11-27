@@ -1,0 +1,8 @@
+{
+  "aircraft_engine": { "sounds": [{ "name": "ms_airdrop:aircraft_engine", "preload": true }] },
+  "flare_launch": { "sounds": [{ "name": "ms_airdrop:flare_launch", "preload": true }] },
+  "parachute_open": { "sounds": [{ "name": "ms_airdrop:parachute_open", "preload": true }] },
+  "crate_land": { "sounds": [{ "name": "ms_airdrop:crate_land", "preload": true }] },
+  "descent_wind": { "sounds": [{ "name": "ms_airdrop:descent_wind", "preload": true }] },
+  "smoke_hiss": { "sounds": [{ "name": "ms_airdrop:smoke_hiss", "preload": true }] }
+}

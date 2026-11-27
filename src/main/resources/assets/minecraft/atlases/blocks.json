@@ -1,0 +1,8 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "ms_airdrop:entity/weapon_supply_parachute"
+    }
+  ]
+}

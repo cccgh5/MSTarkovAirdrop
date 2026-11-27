@@ -1,0 +1,11 @@
+{
+  "loader": "neoforge:obj",
+  "model": "ms_airdrop:models/entity/weapon_supply_parachute.obj",
+  "automatic_culling": false,
+  "shade_quads": true,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "ms_airdrop:entity/weapon_supply_parachute"
+  }
+}
