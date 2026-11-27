@@ -25,7 +25,7 @@ class AirdropTimelineTest {
         assertEquals(-39.5 + 1200, end.z, 1e-9);
         assertEquals(start.x, end.x, 1e-9);
         var east = AirdropTimeline.planePosition(GROUND, 90F, AirdropTimeline.RELEASE_TICK + 10);
-        assertEquals(120.5, east.x, 1e-6);
+        assertEquals(115.5, east.x, 1e-6);
     }
 
     @Test
@@ -51,7 +51,7 @@ class AirdropTimelineTest {
     @Test
     void landingTick() {
         assertEquals(482, AirdropTimeline.FALL_TICKS);
-        assertEquals(1082, AirdropTimeline.LANDING_TICK);
+        assertEquals(1282, AirdropTimeline.LANDING_TICK);
     }
 
     @Test
@@ -64,8 +64,8 @@ class AirdropTimelineTest {
 
     @Test
     void flareTicks() {
-        assertEquals(480, AirdropTimeline.flareTick(0));
-        assertEquals(520, AirdropTimeline.flareTick(1));
-        assertEquals(560, AirdropTimeline.flareTick(2));
+        assertEquals(680, AirdropTimeline.flareTick(0));
+        assertEquals(720, AirdropTimeline.flareTick(1));
+        assertEquals(760, AirdropTimeline.flareTick(2));
     }
 }

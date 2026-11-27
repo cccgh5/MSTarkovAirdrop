@@ -4,9 +4,9 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.phys.Vec3;
 
 public final class AirdropTimeline {
-    public static final int RELEASE_TICK = 600;
-    public static final int DEPARTURE_TICK = 1200;
-    public static final double PLANE_SPEED = 2;
+    public static final int RELEASE_TICK = 800;
+    public static final int DEPARTURE_TICK = 1600;
+    public static final double PLANE_SPEED = 1.5;
     public static final int FLARE_FIRST_TICK = RELEASE_TICK - 120;
     public static final int FLARE_INTERVAL = 40;
     public static final int FLARES = 3;
