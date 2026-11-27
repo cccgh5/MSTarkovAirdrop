@@ -21,11 +21,11 @@ class AirdropTimelineTest {
     void planePath() {
         var start = AirdropTimeline.planePosition(GROUND, 0F, 0);
         var end = AirdropTimeline.planePosition(GROUND, 0F, AirdropTimeline.DEPARTURE_TICK);
-        assertEquals(-39.5 - 600, start.z, 1e-9);
-        assertEquals(-39.5 + 400, end.z, 1e-9);
+        assertEquals(-39.5 - 1200, start.z, 1e-9);
+        assertEquals(-39.5 + 1200, end.z, 1e-9);
         assertEquals(start.x, end.x, 1e-9);
         var east = AirdropTimeline.planePosition(GROUND, 90F, AirdropTimeline.RELEASE_TICK + 10);
-        assertEquals(110.5, east.x, 1e-6);
+        assertEquals(120.5, east.x, 1e-6);
     }
 
     @Test

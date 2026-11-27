@@ -5,7 +5,8 @@ import net.minecraft.world.phys.Vec3;
 
 public final class AirdropTimeline {
     public static final int RELEASE_TICK = 600;
-    public static final int DEPARTURE_TICK = 1000;
+    public static final int DEPARTURE_TICK = 1200;
+    public static final double PLANE_SPEED = 2;
     public static final int FLARE_FIRST_TICK = RELEASE_TICK - 120;
     public static final int FLARE_INTERVAL = 40;
     public static final int FLARES = 3;
@@ -25,7 +26,7 @@ public final class AirdropTimeline {
 
     public static Vec3 planePosition(BlockPos ground, float heading, double age) {
         double angle = Math.toRadians(heading);
-        double offset = age - RELEASE_TICK;
+        double offset = (age - RELEASE_TICK) * PLANE_SPEED;
         return new Vec3(ground.getX() + 0.5 + Math.sin(angle) * offset, ground.getY() + ALTITUDE,
                 ground.getZ() + 0.5 + Math.cos(angle) * offset);
     }
