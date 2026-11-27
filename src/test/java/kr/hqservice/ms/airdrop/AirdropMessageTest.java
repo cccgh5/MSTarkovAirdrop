@@ -42,8 +42,25 @@ class AirdropMessageTest {
             output.writeInt(-345);
             output.writeFloat(271.5F);
             output.writeInt(640);
+            output.writeByte(2);
         }));
-        assertEquals(new AirdropMessage.Start(ID, new BlockPos(12, 70, -345), 271.5F, 640), message);
+        assertEquals(new AirdropMessage.Start(ID, new BlockPos(12, 70, -345), 271.5F, 640, 2), message);
+        assertEquals(AirdropKind.FOOD, AirdropKind.byId(2));
+        assertEquals(AirdropKind.WEAPON, AirdropKind.byId(9));
+    }
+
+    @Test
+    void startWithoutKind() throws IOException {
+        var message = AirdropMessage.parse(bytes(output -> {
+            output.writeByte(AirdropMessage.START);
+            writeId(output);
+            output.writeInt(1);
+            output.writeInt(2);
+            output.writeInt(3);
+            output.writeFloat(0F);
+            output.writeInt(0);
+        }));
+        assertEquals(new AirdropMessage.Start(ID, new BlockPos(1, 2, 3), 0F, 0, 0), message);
     }
 
     @Test

@@ -13,7 +13,7 @@ public sealed interface AirdropMessage {
     int STOP = 2;
     int CLEAR = 3;
 
-    record Start(UUID id, BlockPos ground, float heading, int age) implements AirdropMessage {}
+    record Start(UUID id, BlockPos ground, float heading, int age, int kind) implements AirdropMessage {}
     record Landed(UUID id) implements AirdropMessage {}
     record Stop(UUID id) implements AirdropMessage {}
     record Clear() implements AirdropMessage {}
@@ -23,7 +23,8 @@ public sealed interface AirdropMessage {
             int op = input.readByte();
             return switch (op) {
                 case START -> new Start(new UUID(input.readLong(), input.readLong()),
-                        new BlockPos(input.readInt(), input.readInt(), input.readInt()), input.readFloat(), input.readInt());
+                        new BlockPos(input.readInt(), input.readInt(), input.readInt()), input.readFloat(), input.readInt(),
+                        input.available() > 0 ? input.readByte() : 0);
                 case LANDED -> new Landed(new UUID(input.readLong(), input.readLong()));
                 case STOP -> new Stop(new UUID(input.readLong(), input.readLong()));
                 case CLEAR -> new Clear();

@@ -44,7 +44,7 @@ public final class AirdropClient {
                     return;
                 }
                 if (existing != null) existing.remove();
-                var drop = new AirdropDrop(start.id(), level, start.ground(), start.heading(), start.age());
+                var drop = new AirdropDrop(start.id(), level, start.ground(), start.heading(), start.age(), AirdropKind.byId(start.kind()));
                 DROPS.put(start.id(), drop);
                 if (drop.flying()) Minecraft.getInstance().getSoundManager().play(new AirdropSounds.Engine(drop));
             }

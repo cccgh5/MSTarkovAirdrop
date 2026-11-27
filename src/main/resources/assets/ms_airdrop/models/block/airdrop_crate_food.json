@@ -1,0 +1,7 @@
+{
+  "parent": "ms_airdrop:block/airdrop_crate",
+  "textures": {
+    "label": "ms_airdrop:block/crate_food"
+  }
+}
+

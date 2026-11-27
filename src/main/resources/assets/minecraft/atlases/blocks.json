@@ -3,6 +3,14 @@
     {
       "type": "single",
       "resource": "ms_airdrop:entity/weapon_supply_parachute"
+    },
+    {
+      "type": "single",
+      "resource": "ms_airdrop:entity/canopy_ivory"
+    },
+    {
+      "type": "single",
+      "resource": "ms_airdrop:entity/canopy_red"
     }
   ]
 }

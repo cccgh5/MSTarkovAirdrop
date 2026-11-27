@@ -13,6 +13,8 @@
 - 수송기 모델(AircraftAppearance)과 렌더링
 - 비행/낙하 타이밍, 조명탄, 연기 파티클, 낙하산 줄 처리
 - 수송기 텍스처(aircraft_*.png), 사운드(*.ogg, 엔진 소리 제외)
+- 기본 보급 상자, 식량 상자 모델과 텍스처(airdrop_crate*.json, crate_*.png)
+- 기본 낙하산 모델, 텍스처, rig(parachute_canopy.json, canopy_*.png, rigging.json)
 
 ## TaCZ Airdrops
 

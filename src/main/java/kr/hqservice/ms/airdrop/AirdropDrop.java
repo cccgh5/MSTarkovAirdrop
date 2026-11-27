@@ -11,17 +11,19 @@ public final class AirdropDrop {
     private final ClientLevel level;
     private final BlockPos ground;
     private final float heading;
+    private final AirdropKind kind;
     private int age;
     private boolean landed;
     private boolean removed;
     boolean windStarted;
     boolean hissStarted;
 
-    AirdropDrop(UUID id, ClientLevel level, BlockPos ground, float heading, int age) {
+    AirdropDrop(UUID id, ClientLevel level, BlockPos ground, float heading, int age, AirdropKind kind) {
         this.id = id;
         this.level = level;
         this.ground = ground;
         this.heading = heading;
+        this.kind = kind;
         this.age = age;
     }
 
@@ -29,6 +31,7 @@ public final class AirdropDrop {
     public ClientLevel level() { return level; }
     public BlockPos ground() { return ground; }
     public float heading() { return heading; }
+    public AirdropKind kind() { return kind; }
     public int age() { return age; }
     public boolean landed() { return landed; }
     public boolean removed() { return removed; }

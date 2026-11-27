@@ -14,15 +14,14 @@ public record ParachuteRig(float openWidth, float closedWidth, float openHeight,
     public record Point(float x, float y, float z) {}
     public record Cord(Point crate, Point canopy) {}
 
-    public static final ResourceLocation LOCATION = ResourceLocation.fromNamespaceAndPath(MSAirdrop.ID, "parachute/weapon_supply_rig.json");
     public static final ParachuteRig DEFAULT = new ParachuteRig(4F, 0.35F, 3.5F, 1.15F, 0.23F, 0.025F,
             ResourceLocation.fromNamespaceAndPath(MSAirdrop.ID, "textures/entity/weapon_supply_parachute.png"), List.of());
 
-    public static ParachuteRig load(ResourceManager resources) {
-        try (var reader = resources.getResourceOrThrow(LOCATION).openAsReader()) {
+    public static ParachuteRig load(ResourceManager resources, ResourceLocation location) {
+        try (var reader = resources.getResourceOrThrow(location).openAsReader()) {
             return parse(JsonParser.parseReader(reader).getAsJsonObject());
         } catch (Exception error) {
-            LogUtils.getLogger().warn("Invalid parachute rig {}; using the default rig", LOCATION, error);
+            LogUtils.getLogger().warn("Invalid parachute rig {}; using the default rig", location, error);
             return DEFAULT;
         }
     }

@@ -28,12 +28,14 @@ public final class AirdropRenderer {
     private static final ResourceLocation BODY = texture("aircraft_body"), FRAME = texture("aircraft_frame"),
             GLASS = texture("aircraft_glass"), RUBBER = texture("aircraft_rubber");
     private static final ResourceLocation WHITE = ResourceLocation.withDefaultNamespace("textures/misc/white.png");
-    private static volatile ParachuteRig rig = ParachuteRig.DEFAULT;
+    private static volatile java.util.Map<ResourceLocation, ParachuteRig> rigs = java.util.Map.of();
 
     private AirdropRenderer() {}
 
     static void reload(ResourceManager resources) {
-        rig = ParachuteRig.load(resources);
+        var loaded = new java.util.HashMap<ResourceLocation, ParachuteRig>();
+        for (var kind : AirdropKind.values()) loaded.computeIfAbsent(kind.rig(), location -> ParachuteRig.load(resources, location));
+        rigs = java.util.Map.copyOf(loaded);
     }
 
     static void render(RenderLevelStageEvent event) {
@@ -66,8 +68,8 @@ public final class AirdropRenderer {
                     int light = grounded ? LevelRenderer.getLightColor(level, BlockPos.containing(position)) : SKY_LIGHT;
                     pose.pushPose();
                     pose.translate(position.x - camera.x, position.y - camera.y, position.z - camera.z);
-                    renderCrate(pose, buffers, light);
-                    if (!grounded) renderParachute(AirdropTimeline.opening(fallAge), (float) fallAge, pose, buffers, light);
+                    renderCrate(drop.kind(), pose, buffers, light);
+                    if (!grounded) renderParachute(drop.kind(), AirdropTimeline.opening(fallAge), (float) fallAge, pose, buffers, light);
                     pose.popPose();
                 }
             }
@@ -135,15 +137,15 @@ public final class AirdropRenderer {
         pose.popPose();
     }
 
-    private static void renderCrate(PoseStack pose, MultiBufferSource buffers, int light) {
+    private static void renderCrate(AirdropKind kind, PoseStack pose, MultiBufferSource buffers, int light) {
         pose.pushPose();
         pose.translate(-0.5, 0, -0.5);
-        renderModel(MSAirdrop.CRATE_MODEL, pose, buffers, light);
+        renderModel(kind.crate(), pose, buffers, light);
         pose.popPose();
     }
 
-    private static void renderParachute(float linearOpening, float age, PoseStack pose, MultiBufferSource buffers, int light) {
-        var current = rig;
+    private static void renderParachute(AirdropKind kind, float linearOpening, float age, PoseStack pose, MultiBufferSource buffers, int light) {
+        var current = rigs.getOrDefault(kind.rig(), ParachuteRig.DEFAULT);
         float opening = linearOpening * linearOpening * (3 - 2 * linearOpening);
         float width = Mth.lerp(opening, current.closedWidth(), current.openWidth());
         float height = Mth.lerp(opening, current.closedHeight(), current.openHeight());
@@ -154,7 +156,7 @@ public final class AirdropRenderer {
         pose.mulPose(Axis.ZP.rotationDegrees(sway));
         pose.scale(width, current.openWidth() * verticalScale, width);
         pose.translate(-0.5, 0, -0.5);
-        renderModel(MSAirdrop.CANOPY_MODEL, pose, buffers, light);
+        renderModel(kind.canopy(), pose, buffers, light);
         pose.popPose();
         var rotation = new Quaternionf().rotationZ(sway * Mth.DEG_TO_RAD);
         for (var cord : current.cords()) {

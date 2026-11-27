@@ -9,15 +9,16 @@ import net.minecraft.resources.ResourceLocation;
 
 final class SmokeParticle extends TextureSheetParticle {
     private static final ResourceLocation SPRITE = ResourceLocation.withDefaultNamespace("generic_7");
+    private static final double RISE = 0.15;
 
     SmokeParticle(ClientLevel level, double x, double y, double z) {
         super(level, x, y, z);
         setSprite(((TextureAtlas) Minecraft.getInstance().getTextureManager().getTexture(TextureAtlas.LOCATION_PARTICLES)).getSprite(SPRITE));
         setColor(1F, 0F, 0F);
-        lifetime = 120 + random.nextInt(10);
+        lifetime = 200 + random.nextInt(15);
         quadSize = 0.22F;
         xd = (random.nextDouble() - 0.5) * 0.010;
-        yd = 0.10;
+        yd = RISE;
         zd = (random.nextDouble() - 0.5) * 0.010;
         hasPhysics = false;
         alpha = 0;
@@ -27,9 +28,9 @@ final class SmokeParticle extends TextureSheetParticle {
     public void tick() {
         super.tick();
         float progress = age / (float) lifetime;
-        quadSize = 0.22F + progress * 0.48F;
+        quadSize = 0.22F + progress * 0.9F;
         alpha = 0.7F * Math.min(1, age / 6F) * Math.min(1, (1 - progress) / 0.25F);
-        yd = 0.10;
+        yd = RISE;
     }
 
     @Override

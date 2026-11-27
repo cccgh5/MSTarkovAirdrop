@@ -1,7 +1,5 @@
 package kr.hqservice.ms.airdrop;
 
-import net.minecraft.client.resources.model.ModelResourceLocation;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -17,10 +15,6 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 @Mod(value = MSAirdrop.ID, dist = Dist.CLIENT)
 public final class MSAirdrop {
     public static final String ID = "ms_airdrop";
-    public static final ModelResourceLocation CRATE_MODEL = ModelResourceLocation.standalone(
-            ResourceLocation.fromNamespaceAndPath(ID, "block/weapon_supply_crate"));
-    public static final ModelResourceLocation CANOPY_MODEL = ModelResourceLocation.standalone(
-            ResourceLocation.fromNamespaceAndPath(ID, "entity/weapon_supply_parachute"));
 
     public MSAirdrop(IEventBus modBus) {
         modBus.addListener(MSAirdrop::registerPayloads);
@@ -37,8 +31,12 @@ public final class MSAirdrop {
     }
 
     private static void registerModels(ModelEvent.RegisterAdditional event) {
-        event.register(CRATE_MODEL);
-        event.register(CANOPY_MODEL);
+        var models = new java.util.LinkedHashSet<net.minecraft.client.resources.model.ModelResourceLocation>();
+        for (var kind : AirdropKind.values()) {
+            models.add(kind.crate());
+            models.add(kind.canopy());
+        }
+        models.forEach(event::register);
     }
 
     private static void registerReloadListeners(RegisterClientReloadListenersEvent event) {
